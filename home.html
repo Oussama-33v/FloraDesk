@@ -20,8 +20,8 @@
             <img src="assists/leaf.png" alt="leaf image" height="40px" width="40px" class=" bg-white rounded-xl  ">
             <h1 class="font-bold text-[#EFBF04] text-4xl ">Flore Desk</h1>
         </div>
-        <nav class="">
-            <ul class="flex text-center gap-8">
+        <nav>
+            <ul class="flex text-center gap-8 font-bold">
                 <li><a href="">Home</a></li>
                 <li><a href="">Dashboard</a></li>
                 <li><a href="">About</a></li>
@@ -37,8 +37,8 @@
     <main class="flex flex-col items-center">
         <section id="weather" class="w-[80%] bg-[#00983A] p-7 rounded-2xl flex flex-col items-center gap-6">
             <div class="flex w-[70%]">
-                <input type="text" placeholder="Ex : Morocco"
-                    class="w-full p-2 border border-[#444851] rounded-xl placeholder-gray-500 outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors" />
+                <input id="country-search" type="text" placeholder="Ex : Morocco"
+                    class="w-full p-2 border border-[#444851] rounded-xl placeholder-gray-500 outline-none focus:border-cyan-500 focus:ring-1 focus:ring-green-200  transition-colors" />
             </div>
             <hr color="black">
             <div class="w-full flex">
@@ -93,7 +93,6 @@
                             <p>Sunset:</p>
                             <span id="sunset-value">5:22pm</span>
                         </div>
-
                     </div>
                 </div>
         </section>
