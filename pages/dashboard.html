@@ -30,7 +30,7 @@
                 <ion-icon name="person-add-outline" style="height: 30px; width: 30px;"></ion-icon>
             </div>
         </header>
-        <main class="bg-[#F3F6F4] p-8">
+        <main class="grid gap-5 bg-[#F3F6F4] p-8 ">
             <section id="KPIs" class="w-full">
                 <div class="flex gap-6">
                     <div id="number-of-references"
@@ -64,6 +64,36 @@
                         </div>
                     </div>
                 </div>
+            </section>
+            <div class="grid gap-4 p-5 bg-[url(/assists/360_F_233230522_27V46aJ8d79Ujcfk6CQM0y7h7rmdkdid.jpg)] bg-cover bg-center text-white">
+                <p class="w-full font-bold text-6xl mt-12">Explor our products</p>
+                <p>we are carrying about climat but mony comes first !</p>
+            </div>
+            <section id="filters-section" class="p-4 bg-white border rounded-2xl ">
+                <div class="flex gap-6 justify-between">
+                    <div class="size-1/3 flex gap-4 items-center">
+                        <label for="Category">Category</label>
+                        <select name="" id="" class="w-full p-3 border border-black rounded-xl">
+                            <option value="0">All</option>
+                            <option value="lhamed">Lhamed</option>
+                        </select>
+                    </div>
+                    <div class="size-1/3 flex gap-4 items-center">
+                        <label for="search by name">Search</label>
+                        <input type="text" name="searchByName" placeholder="Search ..." class="w-full p-3 border border-black rounded-xl">
+                    </div>
+                    <div class="size-1/3 flex gap-4 items-center">
+                        <label for="Sort product">View</label>
+                        <select name="sortValues" id="sortValuesDrpDown" class="w-full p-3 border border-black rounded-xl">
+                            <option value="0">Sort by</option>
+                            <option value="Name (A - Z)">Name (A - Z)</option>
+                            <option value="Name (Z - A)">Name (Z - A)</option>
+                            <option value="Quantity">Quantity</option>
+                        </select>
+                    </div>
+
+                </div>
+
             </section>
         </main>
         <footer></footer>
