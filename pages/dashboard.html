@@ -27,7 +27,7 @@
             <div
                 class="flex p-2 gap-4 items-center bg-green-600 text-white rounded-2xl border border-black hover:bg-green-300 hover:text-black ">
                 <button>Sign up/Login</button>
-                <ion-icon name="person-add-outline" style="height: 30px; width: 30px;"></ion-icon>
+                <i class="bi bi-person-fill"></i>
             </div>
         </header>
         <main class="grid gap-5 p-8 rounded-2xl ">
@@ -66,9 +66,15 @@
                 </div>
             </section>
             <div
-                class="grid gap-4 p-5 bg-[url(/assists/360_F_233230522_27V46aJ8d79Ujcfk6CQM0y7h7rmdkdid.jpg)] bg-cover bg-center text-white">
+                class="grid gap-4 p-5 bg-[url(/assists/360_F_233230522_27V46aJ8d79Ujcfk6CQM0y7h7rmdkdid.jpg)] bg-cover bg-center text-white rounded-xl">
+
                 <p class="w-full font-bold text-6xl mt-12">Explor our products</p>
-                <p>we are carrying about climat but mony comes first !</p>
+                <div class="flex items-center justify-between">
+                    <p>we are carrying about climat but mony comes first !</p>
+                    <button id="add-product-btn"
+                        class=" flex items-center gap-3 p-2 border border-green-700 bg-white text-green-700 hover:bg-green-700 hover:text-white hover:border-white font-bold rounded-3xl mr-8">Add
+                        product<i class="bi bi-sign-intersection-fill"></i></button>
+                </div>
             </div>
             <section id="filters-section" class="p-4 bg-white border rounded-2xl ">
                 <div class="flex gap-6 justify-between">
