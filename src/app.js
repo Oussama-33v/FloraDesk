@@ -4,7 +4,7 @@ async function initApp() {
     let data = await readDataFromLS()
     creatCartForPlants(data);
     getAllCategories(data)
-    
+    KPIsHandller(data)
 }
 
 initApp()
