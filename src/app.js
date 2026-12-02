@@ -1,7 +1,8 @@
 async function initApp() {
     let respons = await fetchApi(URL);
-    plants = respons
+    saveDataToLS(respons)
+    let data = await readDataFromLS()
     
-    creatCartForPlants(plants)
+    creatCartForPlants(data)
 }
 initApp()
