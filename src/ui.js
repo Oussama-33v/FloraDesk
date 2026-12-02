@@ -3,7 +3,7 @@ function displayPlant(plant) {
         return `<div> plant not found</div>`
     }
     return `
-        <li id="product-card"
+        <li id="product-card" data-id = "${plant.id}"
             class="h-screen border bg-[#F3F6F4] rounded-2xl flex flex-col overflow-hidden ">
             <div
                 class="w-flil h-[60%] bg-[url(${plant.image})] bg-cover bg-center">
