@@ -9,9 +9,9 @@ async function fetchApi(url) {
             let problem = await respons.json();
             throw new Error(problem.message);
         }
-        const data = await respons.json() 
+        const data = await respons.json()
         console.log(data);
-        
+        return data.plants
     }
     catch (err) {
         Swal.fire({
@@ -20,8 +20,7 @@ async function fetchApi(url) {
             icon: 'error',
             confirmButtonText: 'Try again'
         })
-        console.error(err);
+        return
     }
 }
-
 fetchApi(URL)
