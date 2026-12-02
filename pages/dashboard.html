@@ -97,11 +97,11 @@
                 </div>
             </section>
             <section id="products-section" class=" p-4 bg-white border rounded-2xl">
-                <div id="all-products" class="grid grid-cols-3 gap-4">
-                    <div id="product-card"
+                <ul id="all-products" class="grid grid-cols-3 gap-4">
+                    <li id="product-card"
                         class="h-screen border bg-[#F3F6F4] rounded-2xl flex flex-col overflow-hidden ">
                         <div
-                            class="w-full h-[60%] bg-[url('https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80')] bg-cover bg-center">
+                            class="w-flil h-[60%] bg-[url('https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80')] bg-cover bg-center">
                             <div class="flex mt-4 ml-2 mr-2 justify-between items-center font-mono">
                                 <span class="bg-green-400 rounded-2xl p-1">Available</span>
                                 <span class="bg-[#F3F6F4] rounded-2xl p-1">Aromatique</span>
@@ -145,13 +145,15 @@
                                 </buttons>
                             </div>
                         </article>
-                    </div>
-                </div>
+                    </li>
+                </ul>
             </section>
         </main>
         <footer></footer>
         <script src="/src/api.js"></script>
-        <script src="/pages/home.html"></script>
+        <script src="/src/main.js"></script>
+        <script src="/src/ui.js"></script>
+        <script src="/src/app.js"></script>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 </body>
 
