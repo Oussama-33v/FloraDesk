@@ -10,7 +10,6 @@ async function fetchApi(url) {
             throw new Error(problem.message);
         }
         const data = await respons.json()
-        console.log(data);
         return data.plants
     }
     catch (err) {
