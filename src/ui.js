@@ -3,39 +3,39 @@ function displayPlant(plant) {
         return `<div> plant not found</div>`
     }
     return `
-        <li id="product-card"
+        <li id="product-card" data-id = "${plant.id}"
             class="h-screen border bg-[#F3F6F4] rounded-2xl flex flex-col overflow-hidden ">
             <div
-                class="w-flil h-[60%] bg-[url('https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80')] bg-cover bg-center">
+                class="w-flil h-[60%] bg-[url(${plant.image})] bg-cover bg-center">
                 <div class="flex mt-4 ml-2 mr-2 justify-between items-center font-mono">
                     <span class="bg-green-400 rounded-2xl p-1">Available</span>
-                    <span class="bg-[#F3F6F4] rounded-2xl p-1">Aromatique</span>
+                    <span class="bg-[#F3F6F4] rounded-2xl p-1">${plant.category}</span>
                 </div>
             </div>
             <article class=" h-[40%] m-3 rounded-2xl bg-white p-3 flex flex-col justify-between  font-bold">
                 <div class="grid gap-2">
                     <div class="flex items-center justify-between">
-                        <h2 id="unitName" class="font-bold text-2xl text-green-600">Menthe Verte</h2>
-                        <span id="unitPrice" class="text-4xl font-bold text-[#EFBF04]">15DH</span>
+                        <h2 id="unitName" class="font-bold text-xl text-green-600">${plant.name}</h2>
+                        <span id="unitPrice" class="text-3xl font-bold text-[#EFBF04]">${plant.price}DH</span>
                     </div>
-                    <span id="unitScientificName" class="italic">Mentha spicata</span>
+                    <span id="unitScientificName" class="italic">${plant.scientificName}</span>
                 </div>
 
                 <div class="flex text-gray-500 items-center justify-between">
                     <div class="flex items-center gap-2">
                         <i class="bi bi-cloud-sun-fill"></i>
-                        <span id="exposition">Mi-ombre</span>
+                        <span id="exposition">${plant.exposition}</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <i class="bi bi-droplet-fill"></i>
-                        <span id="watering">Fréquent</span>
+                        <span id="watering">${plant.watering}</span>
                     </div>
                 </div>
                 <div
                     class="flex flex-col items-center p-2 font-bold text-xl border rounded-2xl gap-2 bg-[#F3F6F4]">
                     <div class="flex items-center gap-3">
                         <i class="bi bi-truck"></i>
-                        <p>46 unit in stock</p>
+                        <p>${plant.quantity} unit in stock</p>
                     </div>
 
                 </div>
