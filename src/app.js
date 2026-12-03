@@ -1,10 +1,12 @@
+let data = []
 async function initApp() {
     let respons = await fetchApi(URL);
     saveDataToLS(respons)
-    let data = await readDataFromLS()
+     data = readDataFromLS()
     creatCartForPlants(data);
     getAllCategories(data)
     KPIsHandller(data)
+    resetFilters();
 }
 
 initApp()
