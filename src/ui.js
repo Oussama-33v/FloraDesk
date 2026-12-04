@@ -41,11 +41,11 @@ function displayPlant(plant) {
                 </div>
                 <div id="cart-btns" class="flex items-center justify-between gap-4">
                     <buttons
-                        class="w-full p-3 flex gap-3 rounded-2xl text-blue-500 border border-blue-500 hover:bg-blue-400 hover:text-white ">
+                        class="modify-plant w-full p-3 flex gap-3 rounded-2xl text-blue-500 border border-blue-500 hover:bg-blue-400 hover:text-white ">
                         <i class="bi bi-pencil-square"></i>Edit
                     </buttons>
                     <buttons
-                        class="w-full p-3 flex gap-3 rounded-2xl text-red-500 border border-red-500 hover:bg-red-400 hover:text-white ">
+                        class="delete-plant w-full p-3 flex gap-3 rounded-2xl text-red-500 border border-red-500 hover:bg-red-400 hover:text-white ">
                         <i class="bi bi-trash-fill"></i>Delete
                     </buttons>
                 </div>
