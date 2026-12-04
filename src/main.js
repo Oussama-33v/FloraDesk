@@ -3,6 +3,7 @@ const categoriesCountainer = document.getElementById('categories');
 const searchByinput = document.getElementById('searchByPlantName');
 const sortValuesDrpDown = document.getElementById('sortValuesDrpDown');
 const removeFiltersBtns = document.getElementById('remove-filters-btns');
+const plantsContainer = document.getElementById('all-products');
 
 
 const categories = [];
@@ -57,9 +58,7 @@ function addCatigoriesToDropDawn(categories) {
 
 
 categoriesCountainer.addEventListener('change', advancedSearchHandler);
-
 searchByinput.addEventListener('input', advancedSearchHandler);
-
 sortValuesDrpDown.addEventListener('change', advancedSearchHandler);
 
 
@@ -76,18 +75,18 @@ function advancedSearchHandler() {
         let matchCategories = (categoryValue === 'All' || item.category === categoryValue);
         return (matchesName && matchCategories);
     });
+
     if (sortBy === "A") {
         itemsFiltred = sortPlantsByNamae(itemsFiltred);
         console.log(itemsFiltred);
-        
+
     } else if (sortBy === "Quantity") {
         itemsFiltred = SortPlantsByQuantity(itemsFiltred);
     } else if (sortBy === "price") {
         itemsFiltred = sortPlantsByPrice(itemsFiltred);
-    }    
+    }
     creatCartForPlants(itemsFiltred);
 }
-
 
 function sortPlantsByNamae(plants) {
     return [...plants].sort((a, b) => a.name.localeCompare(b.name));
@@ -98,11 +97,33 @@ function SortPlantsByQuantity(plants) {
 }
 
 function sortPlantsByPrice(plants) {
-    return [...plants].sort((a, b) =>  {return a.price - b.price});
+    return [...plants].sort((a, b) => { return a.price - b.price });
 }
 
 function resetFilters() {
     removeFiltersBtns.addEventListener('click', () => {
         filtersCountainer.reset()
     });
+}
+
+plantsContainer.addEventListener('click', (event) => {
+    let deleteBtn = event.target.classList.contains('delete-plant');
+    let editBtn = event.target.classList.contains('modify-plant');
+    let plantId = event.target.closest('[data-id]').dataset.id
+
+    if (!(deleteBtn || editBtn)) return;
+
+    if (deleteBtn) {
+        items = removePlantFromInventory(items, plantId);
+        creatCartForPlants(items);
+        KPIsHandller(items)
+    };
+})
+
+
+function removePlantFromInventory(plants, plantId) {
+    let newItems = plants.filter(itme => { return itme.id !== plantId });
+    console.log(newItems.length);
+    saveDataToLS(newItems);
+    return newItems;
 }
