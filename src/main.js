@@ -56,11 +56,11 @@ function addCatigoriesToDropDawn(categories) {
 }
 
 
-categoriesCountainer.addEventListener('change', advancedSearchHandler)
+categoriesCountainer.addEventListener('change', advancedSearchHandler);
 
-searchByinput.addEventListener('input', advancedSearchHandler)
+searchByinput.addEventListener('input', advancedSearchHandler);
 
-sortValuesDrpDown.addEventListener('change', advancedSearchHandler)
+sortValuesDrpDown.addEventListener('change', advancedSearchHandler);
 
 
 
@@ -68,26 +68,28 @@ function advancedSearchHandler() {
     let categoryValue = categoriesCountainer.value
     let searchText = searchByinput.value.toLowerCase();
     let sortBy = sortValuesDrpDown.value
-        let itemsFiltred = items.filter(item => {
+
+    let itemsFiltred = items.filter(item => {
         let matchesName = item.name.toLowerCase().includes(searchText) ||
             item.scientificName.toLowerCase().includes(searchText);
 
         let matchCategories = (categoryValue === 'All' || item.category === categoryValue);
         return (matchesName && matchCategories);
     });
-    if (sortBy === "A - Z") {
-    itemsFiltred = sortPlantsBNmae(itemsFiltred);
-  } else if (sortBy === "Quantity") {
-    itemsFiltred = SortPlantsByQuantity(itemsFiltred);
-  } else if (sortBy === "price") {
-    itemsFiltred = SortPlantsByStock(itemsFiltred);
-  }
-
+    if (sortBy === "A") {
+        itemsFiltred = sortPlantsByNamae(itemsFiltred);
+        console.log(itemsFiltred);
+        
+    } else if (sortBy === "Quantity") {
+        itemsFiltred = SortPlantsByQuantity(itemsFiltred);
+    } else if (sortBy === "price") {
+        itemsFiltred = sortPlantsByPrice(itemsFiltred);
+    }    
     creatCartForPlants(itemsFiltred);
 }
 
 
-function sortPlantsBNmae(plants) {
+function sortPlantsByNamae(plants) {
     return [...plants].sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -96,7 +98,7 @@ function SortPlantsByQuantity(plants) {
 }
 
 function sortPlantsByPrice(plants) {
-  return [...plants].sort((a, b) => a.price - b.price);
+    return [...plants].sort((a, b) =>  {return a.price - b.price});
 }
 
 function resetFilters() {
@@ -104,4 +106,3 @@ function resetFilters() {
         filtersCountainer.reset()
     });
 }
-
