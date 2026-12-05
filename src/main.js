@@ -120,7 +120,6 @@ plantsContainer.addEventListener('click', (event) => {
     };
 })
 
-
 function removePlantFromInventory(plants, plantId) {
     let newItems = plants.filter(itme => { return itme.id !== plantId });
     console.log(newItems.length);
