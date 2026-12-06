@@ -6,6 +6,13 @@ const removeFiltersBtns = document.getElementById('remove-filters-btns');
 const plantsContainer = document.getElementById('all-products');
 
 
+const AddPlantBtn = document.getElementById('formSubmetBtn');
+const newPlantForm = document.querySelectorAll('#new-plant-infos');
+const plantCategory = document.getElementById('category');
+
+console.log(newPlantForm);
+
+
 const categories = [];
 let items = readDataFromLS();
 
@@ -125,4 +132,23 @@ function removePlantFromInventory(plants, plantId) {
     console.log(newItems.length);
     saveDataToLS(newItems);
     return newItems;
+}
+
+AddPlantBtn.addEventListener('click', (event) => {
+    let form = event.target.closest('form');
+    let inputs = form.querySelectorAll('input');
+    addaNewPlantToInventory(inputs)
+
+})
+
+function addaNewPlantToInventory(inputs) {
+    let newPlant = {};
+    inputs.forEach(input => {
+        newPlant[input.name] = input.value
+    })
+    newPlant.category = plantCategory.value;
+    items.push(newPlant);
+    saveDataToLS(items);
+    creatCartForPlants(items);
+    KPIsHandller(items);
 }
