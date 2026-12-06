@@ -69,43 +69,51 @@ categoriesCountainer.addEventListener('change', advancedSearchHandler);
 searchByinput.addEventListener('input', advancedSearchHandler);
 sortValuesDrpDown.addEventListener('change', advancedSearchHandler);
 
-
-
 function advancedSearchHandler() {
-    let categoryValue = categoriesCountainer.value
-    let searchText = searchByinput.value.toLowerCase();
-    let sortBy = sortValuesDrpDown.value
+    const categoryValue = categoriesCountainer.value;
+    const searchText = searchByinput.value.trim().toLowerCase();
+    const sortBy = sortValuesDrpDown.value;
 
-    let itemsFiltred = items.filter(item => {
-        let matchesName = item.name.toLowerCase().includes(searchText) ||
+    let filteredItems = items.filter(item => {
+        const matchesName =
+            item.name.toLowerCase().includes(searchText) ||
             item.scientificName.toLowerCase().includes(searchText);
 
-        let matchCategories = (categoryValue === 'All' || item.category === categoryValue);
-        return (matchesName && matchCategories);
+        const matchCategories =
+            categoryValue === 'Default' ||
+            categoryValue === 'All' ||
+            item.category === categoryValue;
+
+        return matchesName && matchCategories;
     });
 
-    if (sortBy === "A") {
-        itemsFiltred = sortPlantsByNamae(itemsFiltred);
-        console.log(itemsFiltred);
-
-    } else if (sortBy === "Quantity") {
-        itemsFiltred = SortPlantsByQuantity(itemsFiltred);
-    } else if (sortBy === "price") {
-        itemsFiltred = sortPlantsByPrice(itemsFiltred);
+    if (sortBy === 'Name (A - Z)') {
+        filteredItems = sortPlantsByNameAsc(filteredItems);
+    } else if (sortBy === 'Name (Z - A)') {
+        filteredItems = sortPlantsByNameDesc(filteredItems);
+    } else if (sortBy === 'Quantity') {
+        filteredItems = sortPlantsByQuantity(filteredItems);
+    } else if (sortBy === 'price') {
+        filteredItems = sortPlantsByPrice(filteredItems);
     }
-    creatCartForPlants(itemsFiltred);
+
+    creatCartForPlants(filteredItems);
 }
 
-function sortPlantsByNamae(plants) {
+function sortPlantsByNameAsc(plants) {
     return [...plants].sort((a, b) => a.name.localeCompare(b.name));
 }
 
-function SortPlantsByQuantity(plants) {
+function sortPlantsByNameDesc(plants) {
+    return [...plants].sort((a, b) => b.name.localeCompare(a.name));
+}
+
+function sortPlantsByQuantity(plants) {
     return [...plants].sort((a, b) => b.quantity - a.quantity);
 }
 
 function sortPlantsByPrice(plants) {
-    return [...plants].sort((a, b) => { return a.price - b.price });
+    return [...plants].sort((a, b) => a.price - b.price);
 }
 
 function resetFilters() {
@@ -113,6 +121,16 @@ function resetFilters() {
         filtersCountainer.reset()
     });
 }
+
+
+
+document.getElementById('remove-filters-btns').addEventListener('click', (e) => {
+    e.preventDefault();
+    categoriesCountainer.value = 'Default';
+    searchByinput.value = '';
+    sortValuesDrpDown.value = 'Default';
+    creatCartForPlants(items);
+});
 
 plantsContainer.addEventListener('click', (event) => {
     let deleteBtn = event.target.classList.contains('delete-plant');
@@ -179,7 +197,7 @@ function addaNewPlantToInventory(inputs) {
     inputs.forEach(input => {
         newPlant[input.name] = input.value;
     })
-    
+
     newPlant.category = plantCategory.value;
 
     items.push(newPlant);
@@ -190,6 +208,6 @@ function addaNewPlantToInventory(inputs) {
 
 let textInputs = document.querySelectorAll('.text-input');
 const numberInputs = document.querySelectorAll('.number-input');
-const urlInputs = 
+const urlInputs =
 
-console.log(numberInputs);
+    console.log(numberInputs);
