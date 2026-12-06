@@ -52,14 +52,15 @@ function getAllCategories(data) {
             categories.push(item.category)
         }
     })
-    addCatigoriesToDropDawn(categories);
+    addCatigoriesToDropDawn(categories, categoriesCountainer);
+    addCatigoriesToDropDawn(categories, plantCategory)
 }
 
-function addCatigoriesToDropDawn(categories) {
+function addCatigoriesToDropDawn(categories, countainer) {
     categories.forEach(category => {
         let option = document.createElement('option')
         option.textContent = category
-        categoriesCountainer.appendChild(option)
+        countainer.appendChild(option)
     })
 }
 
@@ -121,9 +122,28 @@ plantsContainer.addEventListener('click', (event) => {
     if (!(deleteBtn || editBtn)) return;
 
     if (deleteBtn) {
-        items = removePlantFromInventory(items, plantId);
-        creatCartForPlants(items);
-        KPIsHandller(items)
+
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                items = removePlantFromInventory(items, plantId);
+                creatCartForPlants(items);
+                KPIsHandller(items)
+                Swal.fire({
+                    title: "Deleted!",
+                    text: "Plant has been deleted.",
+                    icon: "success"
+                });
+            }
+        });
+
     };
 })
 
@@ -137,18 +157,39 @@ function removePlantFromInventory(plants, plantId) {
 AddPlantBtn.addEventListener('click', (event) => {
     let form = event.target.closest('form');
     let inputs = form.querySelectorAll('input');
-    addaNewPlantToInventory(inputs)
-
+    Swal.fire({
+        target: document.getElementById('add-plant-dialog'), // renders Swal inside the dialog's Top Layer
+        title: 'Save changes?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, save'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            addaNewPlantToInventory(inputs)
+            closeDialog();
+            document.body.style.overflow = '';
+            document.documentElement.style.overflow = '';
+            document.body.classList.remove('swal2-shown', 'swal2-height-auto');
+        }
+    });
 })
 
 function addaNewPlantToInventory(inputs) {
     let newPlant = {};
     inputs.forEach(input => {
-        newPlant[input.name] = input.value
+        newPlant[input.name] = input.value;
     })
+    
     newPlant.category = plantCategory.value;
+
     items.push(newPlant);
     saveDataToLS(items);
     creatCartForPlants(items);
     KPIsHandller(items);
 }
+
+let textInputs = document.querySelectorAll('.text-input');
+const numberInputs = document.querySelectorAll('.number-input');
+const urlInputs = 
+
+console.log(numberInputs);
