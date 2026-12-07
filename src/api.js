@@ -1,5 +1,7 @@
 let URL = '/data/plants.json'
 
+const WEATER_API = "https://geocoding-api.open-meteo.com/v1/search";
+
 
 async function fetchApi(url) {
     try {
