@@ -19,12 +19,10 @@ const plantQuantity = document.getElementById('plantQuantity');
 const plantImage = document.getElementById('plantImage');
 
 
-console.log(newPlantForm);
 
 
-const categories = [];
 let items = readDataFromLS();
-
+const categories = [];
 
 function KPIsHandller(data) {
     const unitsCountBlock = document.getElementById('units-count');
@@ -71,6 +69,8 @@ function addCatigoriesToDropDawn(categories, countainer) {
         countainer.appendChild(option)
     })
 }
+
+
 
 categoriesCountainer.addEventListener('change', advancedSearchHandler);
 searchByinput.addEventListener('input', advancedSearchHandler);
@@ -222,7 +222,7 @@ AddPlantBtn.addEventListener('click', (event) => {
             if (result.isConfirmed) {
                 addaNewPlantToInventory(inputs);
                 resetFormState();
-                closeDialog(); // or addPlantDialog.close()
+                closeDialog();
 
                 document.body.style.overflow = '';
                 document.documentElement.style.overflow = '';
