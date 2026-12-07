@@ -10,12 +10,20 @@ const AddPlantBtn = document.getElementById('formSubmetBtn');
 const newPlantForm = document.querySelectorAll('#new-plant-infos');
 const plantCategory = document.getElementById('category');
 
+const plantName = document.getElementById('plantName');
+const plantSeantificTime = document.getElementById('plantSeantificTime');
+const exposotionInput = document.getElementById('exposition-Input');
+const wateringInput = document.getElementById('wateringInput');
+const plantPrice = document.getElementById('plantPrice');
+const plantQuantity = document.getElementById('plantQuantity');
+const plantImage = document.getElementById('plantImage');
+
+
 console.log(newPlantForm);
 
 
 const categories = [];
 let items = readDataFromLS();
-
 
 
 function KPIsHandller(data) {
@@ -64,7 +72,6 @@ function addCatigoriesToDropDawn(categories, countainer) {
     })
 }
 
-
 categoriesCountainer.addEventListener('change', advancedSearchHandler);
 searchByinput.addEventListener('input', advancedSearchHandler);
 sortValuesDrpDown.addEventListener('change', advancedSearchHandler);
@@ -96,7 +103,7 @@ function advancedSearchHandler() {
     } else if (sortBy === 'price') {
         filteredItems = sortPlantsByPrice(filteredItems);
     }
-
+    saveDataToLS(filteredItems)
     creatCartForPlants(filteredItems);
 }
 
@@ -132,15 +139,20 @@ document.getElementById('remove-filters-btns').addEventListener('click', (e) => 
     creatCartForPlants(items);
 });
 
+
+let editButton = null;
+const plantForm = addPlantDialog.querySelector('form');
+
 plantsContainer.addEventListener('click', (event) => {
     let deleteBtn = event.target.classList.contains('delete-plant');
     let editBtn = event.target.classList.contains('modify-plant');
-    let plantId = event.target.closest('[data-id]').dataset.id
 
     if (!(deleteBtn || editBtn)) return;
 
-    if (deleteBtn) {
+    let plantId = event.target.closest('[data-id]').dataset.id;
 
+    if (deleteBtn) {
+        let items = readDataFromLS();
         Swal.fire({
             title: "Are you sure?",
             text: "You won't be able to revert this!",
@@ -153,7 +165,7 @@ plantsContainer.addEventListener('click', (event) => {
             if (result.isConfirmed) {
                 items = removePlantFromInventory(items, plantId);
                 creatCartForPlants(items);
-                KPIsHandller(items)
+                KPIsHandller(items);
                 Swal.fire({
                     title: "Deleted!",
                     text: "Plant has been deleted.",
@@ -161,53 +173,109 @@ plantsContainer.addEventListener('click', (event) => {
                 });
             }
         });
+    }
 
-    };
-})
+    if (editBtn) {
+        let items = readDataFromLS();
+        let plant = items.find(plant => plant.id === plantId);
+
+        if (!plant) return;
+
+        editButton = plantId;
+
+        plantName.value = plant.name;
+        plantSeantificTime.value = plant.scientificName;
+        plantCategory.value = plant.category;
+        exposotionInput.value = plant.exposition;
+        wateringInput.value = plant.watering;
+        plantPrice.value = plant.price;
+        plantQuantity.value = plant.quantity;
+
+        AddPlantBtn.textContent = 'Edit';
+        addPlantDialog.showModal();
+    }
+});
+
+AddPlantBtn.addEventListener('click', (event) => {
+    event.preventDefault();
+
+    if (editButton !== null) {
+        let items = readDataFromLS();
+        editPlapntInfos(items, editButton);
+
+        saveDataToLS(items);
+        creatCartForPlants(items);
+        KPIsHandller(items);
+
+        resetFormState();
+        addPlantDialog.close();
+    } else {
+        let inputs = plantForm.querySelectorAll('input');
+
+        Swal.fire({
+            target: document.getElementById('add-plant-dialog'),
+            title: 'Save changes?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, save'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                addaNewPlantToInventory(inputs);
+                resetFormState();
+                closeDialog(); // or addPlantDialog.close()
+
+                document.body.style.overflow = '';
+                document.documentElement.style.overflow = '';
+                document.body.classList.remove('swal2-shown', 'swal2-height-auto');
+            }
+        });
+    }
+});
+
+addPlantDialog.addEventListener('close', resetFormState);
+
+function resetFormState() {
+    editButton = null;
+    AddPlantBtn.textContent = 'Submit';
+    plantForm.reset();
+}
+
+function editPlapntInfos(plants, plantId) {
+    plants.forEach((plant) => {
+        if (plant.id === plantId) {
+            plant.name = plantName.value;
+            plant.scientificName = plantSeantificTime.value;
+            plant.category = plantCategory.value;
+            plant.exposition = exposotionInput.value;
+            plant.watering = wateringInput.value;
+            plant.quantity = Number(plantQuantity.value);
+            plant.price = Number(plantPrice.value);
+        }
+    });
+}
 
 function removePlantFromInventory(plants, plantId) {
-    let newItems = plants.filter(itme => { return itme.id !== plantId });
-    console.log(newItems.length);
+    let newItems = plants.filter(item => item.id !== plantId);
     saveDataToLS(newItems);
     return newItems;
 }
 
-AddPlantBtn.addEventListener('click', (event) => {
-    let form = event.target.closest('form');
-    let inputs = form.querySelectorAll('input');
-    Swal.fire({
-        target: document.getElementById('add-plant-dialog'), // renders Swal inside the dialog's Top Layer
-        title: 'Save changes?',
-        icon: 'question',
-        showCancelButton: true,
-        confirmButtonText: 'Yes, save'
-    }).then((result) => {
-        if (result.isConfirmed) {
-            addaNewPlantToInventory(inputs)
-            closeDialog();
-            document.body.style.overflow = '';
-            document.documentElement.style.overflow = '';
-            document.body.classList.remove('swal2-shown', 'swal2-height-auto');
-        }
-    });
-})
-
 function addaNewPlantToInventory(inputs) {
-    let newPlant = {};
+    let items = readDataFromLS();
+    let newPlant = {
+        id: Date.now().toString()
+    };
+
     inputs.forEach(input => {
         newPlant[input.name] = input.value;
-    })
+    });
 
     newPlant.category = plantCategory.value;
+    newPlant.quantity = Number(newPlant.quantity);
+    newPlant.price = Number(newPlant.price);
 
     items.push(newPlant);
     saveDataToLS(items);
     creatCartForPlants(items);
     KPIsHandller(items);
 }
-
-let textInputs = document.querySelectorAll('.text-input');
-const numberInputs = document.querySelectorAll('.number-input');
-const urlInputs =
-
-    console.log(numberInputs);
