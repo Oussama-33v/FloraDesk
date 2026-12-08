@@ -14,248 +14,209 @@
     </style>
 </head>
 
-<body class="p-5 pt-0 bg-[#F3F6F4]">
-    <header>
-        <header class="flex items-center p-2 justify-between m-2 ">
-            <div class="flex items-center p-2 gap-4">
-                <img src="/assists/leaf.png" alt="leaf image" height="40px" width="40px" class=" bg-white rounded-xl  ">
-                <h1 class="font-bold text-[#EFBF04] text-4xl ">Flore Desk</h1>
-            </div>
-            <nav>
-                <ul class="flex text-center gap-8 font-bold">
-                    <li><a href="/pages/home.html">Home</a></li>
-                    <li><a href="/pages/dashboard.html">Dashboard</a></li>
-                    <li><a href="">About</a></li>
-                    <li><a href="">Contact</a></li>
-                </ul>
-            </nav>
-            <div
-                class="flex p-2 gap-4 items-center bg-green-600 text-white rounded-2xl border border-black hover:bg-green-300 hover:text-black ">
-                <button>Sign up/Login</button>
-                <i class="bi bi-person-fill"></i>
-            </div>
-        </header>
-        <main class="grid gap-5 p-8 rounded-2xl ">
-            <section id="KPIs" class="w-full">
-                <div class="flex gap-6">
-                    <div id="number-of-references"
-                        class="size-1/3 p-2 bg-white flex flex-col items-center gap-4 rounded-2xl border border-black">
-                        <div class="flex items-center gap-3">
-                            <i class="bi bi-upc"></i>
-                            <h2 class="kpi-title font-bold text-2xl">Total references</h2>
-                        </div>
-                        <span id="references-count" class="font-bold text-5xl text-green-600"></span>
+<body class="p-2 md:p-5 pt-0 bg-[#F3F6F4]">
+    <header class="flex flex-col md:flex-row items-center p-2 justify-between m-2 gap-4">
+        <div class="flex items-center p-2 gap-4">
+            <img src="/assists/leaf.png" alt="leaf image" height="40px" width="40px" class="bg-white rounded-xl">
+            <h1 class="font-bold text-[#EFBF04] text-3xl md:text-4xl">Flore Desk</h1>
+        </div>
+        <nav>
+            <ul class="flex flex-wrap justify-center text-center gap-4 md:gap-8 font-bold">
+                <li><a href="/pages/home.html">Home</a></li>
+                <li><a href="/pages/dashboard.html">Dashboard</a></li>
+                <li><a href="">About</a></li>
+                <li><a href="">Contact</a></li>
+            </ul>
+        </nav>
+        <div
+            class="flex p-2 gap-4 items-center bg-green-600 text-white rounded-2xl border border-black hover:bg-green-300 hover:text-black">
+            <button>Sign up/Login</button>
+            <i class="bi bi-person-fill"></i>
+        </div>
+    </header>
+
+    <main class="grid gap-5 p-3 md:p-8 rounded-2xl">
+        <section id="KPIs" class="w-full">
+            <div class="flex flex-col md:flex-row gap-4 md:gap-6">
+                <div id="number-of-references"
+                    class="w-full md:w-1/3 p-4 md:p-2 bg-white flex flex-col items-center gap-4 rounded-2xl border border-black">
+                    <div class="flex items-center gap-3">
+                        <i class="bi bi-upc"></i>
+                        <h2 class="kpi-title font-bold text-xl md:text-2xl">Total references</h2>
                     </div>
-                    <div class="size-1/3 p-2 bg-white flex flex-col items-center gap-4 rounded-2xl border border-black">
-                        <div class="flex items-center gap-3">
-                            <i class="bi bi-shop-window"></i>
-                            <h2 class="kpi-title font-bold text-2xl">Products</h2>
-                        </div>
-                        <div>
-                            <span id="units-count" class="font-bold text-5xl text-green-600"></span>
-                            <span class="font-bold">unit</span>
-                        </div>
+                    <span id="references-count" class="font-bold text-4xl md:text-5xl text-green-600"></span>
+                </div>
+                <div
+                    class="w-full md:w-1/3 p-4 md:p-2 bg-white flex flex-col items-center gap-4 rounded-2xl border border-black">
+                    <div class="flex items-center gap-3">
+                        <i class="bi bi-shop-window"></i>
+                        <h2 class="kpi-title font-bold text-xl md:text-2xl">Products</h2>
                     </div>
-                    <div class="size-1/3 p-2 bg-white flex flex-col items-center gap-4 rounded-2xl border border-black">
-                        <div class="flex items-center gap-3">
-                            <i class="bi bi-cash-stack"></i>
-                            <h2 class="kpi-title font-bold text-2xl">Total financial</h2>
-                        </div>
-                        <div>
-                            <span id="total-financial" class="font-bold text-5xl text-[#EFBF04]"></span>
-                            <span class="font-bold">DH</span>
-                        </div>
+                    <div>
+                        <span id="units-count" class="font-bold text-4xl md:text-5xl text-green-600"></span>
+                        <span class="font-bold">unit</span>
                     </div>
                 </div>
-            </section>
-            <div
-                class="grid gap-4 p-5 bg-[url(/assists/360_F_233230522_27V46aJ8d79Ujcfk6CQM0y7h7rmdkdid.jpg)] bg-cover bg-center text-white rounded-xl">
-
-                <p class="w-full font-bold text-6xl mt-12">Explor our products</p>
-                <div class="flex items-center justify-between">
-                    <p>we are carrying about climat but mony comes first !</p>
-                    <button id="add-product-btn" onclick="openDialog()"
-                        class=" flex items-center gap-3 p-2 border border-green-700 bg-white text-green-700 hover:bg-green-700 hover:text-white hover:border-white font-bold rounded-3xl mr-8">Add
-                        product<i class="bi bi-sign-intersection-fill"></i></button>
+                <div
+                    class="w-full md:w-1/3 p-4 md:p-2 bg-white flex flex-col items-center gap-4 rounded-2xl border border-black">
+                    <div class="flex items-center gap-3">
+                        <i class="bi bi-cash-stack"></i>
+                        <h2 class="kpi-title font-bold text-xl md:text-2xl">Total financial</h2>
+                    </div>
+                    <div>
+                        <span id="total-financial" class="font-bold text-4xl md:text-5xl text-[#EFBF04]"></span>
+                        <span class="font-bold">DH</span>
+                    </div>
                 </div>
             </div>
-            <section class="p-4 bg-white border rounded-2xl ">
-                <form id="filters-section" class="flex gap-6 justify-between">
-                    <div class="size-1/3 flex gap-4 items-center p-3 border border-black rounded-xl">
-                        <i class="fa-solid fa-list"></i>
-                        <select id="categories" class="w-full">
-                            <option value="All" selected disabled>All</option>
-                        </select>
-                    </div>
-                    <div class="size-1/3 flex gap-4 items-center p-3 border border-black rounded-xl">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input id="searchByPlantName" type="text" name="searchByName" placeholder="Search ..."
-                            class="w-full">
-                    </div>
-                    <div class="size-1/3 flex gap-4 items-center p-3 border border-black rounded-xl">
-                        <i class="fa-solid fa-arrow-down-short-wide"></i>
-                        <select name="sortValues" id="sortValuesDrpDown" class="w-full">
-                            <option value="Default" selected disabled>Sort by</option>
-                            <option value="Name (A - Z)">Name (A - Z)</option>
-                            <option value="Name (Z - A)">Name (Z - A)</option>
-                            <option value="Quantity">Quantity</option>
-                            <option value="price">Price</option>
-                        </select>
-                    </div>
-                    <button id="remove-filters-btns" type="button"
-                        class="flex gap-2 items-center p-3 bg-green-700 rounded-3xl text-white font-bold">
-                        default <i class="fa-solid fa-filter-circle-xmark"></i>
-                    </button>
-                </form>
-            </section>
-            <section id="products-section" class=" p-4 bg-white border rounded-2xl">
-                <ul id="all-products" class="grid grid-cols-3 gap-4">
-                    <!-- <li id="product-card"
-                        class="h-screen border bg-[#F3F6F4] rounded-2xl flex flex-col overflow-hidden ">
-                        <div
-                            class="w-flil h-[60%] bg-[url('https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80')] bg-cover bg-center">
-                            <div class="flex mt-4 ml-2 mr-2 justify-between items-center font-mono">
-                                <span class="bg-green-400 rounded-2xl p-1">Available</span>
-                                <span class="bg-[#F3F6F4] rounded-2xl p-1">Aromatique</span>
-                            </div>
-                        </div>
-                        <article class=" h-[40%] m-3 rounded-2xl bg-white p-3 flex flex-col justify-between  font-bold">
-                            <div class="grid gap-2">
-                                <div class="flex items-center justify-between">
-                                    <h2 id="unitName" class="font-bold text-2xl text-green-600">Menthe Verte</h2>
-                                    <span id="unitPrice" class="text-4xl font-bold text-[#EFBF04]">15DH</span>
-                                </div>
-                                <span id="unitScientificName" class="italic">Mentha spicata</span>
-                            </div>
+        </section>
 
-                            <div class="flex text-gray-500 items-center justify-between">
-                                <div class="flex items-center gap-2">
-                                    <i class="bi bi-cloud-sun-fill"></i>
-                                    <span id="exposition">Mi-ombre</span>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <i class="bi bi-droplet-fill"></i>
-                                    <span id="watering">Fréquent</span>
-                                </div>
-                            </div>
-                            <div
-                                class="flex flex-col items-center p-2 font-bold text-xl border rounded-2xl gap-2 bg-[#F3F6F4]">
-                                <div class="flex items-center gap-3">
-                                    <i class="bi bi-truck"></i>
-                                    <p>46 unit in stock</p>
-                                </div>
+        <div
+            class="grid gap-4 p-5 bg-[url(/assists/360_F_233230522_27V46aJ8d79Ujcfk6CQM0y7h7rmdkdid.jpg)] bg-cover bg-center text-white rounded-xl">
+            <p class="w-full font-bold text-3xl sm:text-4xl md:text-6xl mt-6 md:mt-12">Explor our products</p>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <p>we are carrying about climat but mony comes first !</p>
+                <button id="add-product-btn" onclick="openDialog()"
+                    class="flex items-center gap-3 p-2 px-4 border border-green-700 bg-white text-green-700 hover:bg-green-700 hover:text-white hover:border-white font-bold rounded-3xl md:mr-8">
+                    Add product<i class="bi bi-sign-intersection-fill"></i>
+                </button>
+            </div>
+        </div>
 
-                            </div>
-                            <div id="cart-btns" class="flex items-center justify-between gap-4">
-                                <buttons
-                                    class="w-full p-3 flex gap-3 rounded-2xl text-blue-500 border border-blue-500 hover:bg-blue-400 hover:text-white ">
-                                    <i class="bi bi-pencil-square"></i>Edit
-                                </buttons>
-                                <buttons
-                                    class="w-full p-3 flex gap-3 rounded-2xl text-red-500 border border-red-500 hover:bg-red-400 hover:text-white ">
-                                    <i class="bi bi-trash-fill"></i>Delete
-                                </buttons>
-                            </div>
-                        </article>
-                    </li> -->
-                </ul>
-
-            </section>
-        </main>
-
-        <footer></footer>
-        <dialog id="add-plant-dialog"
-            class="w-[60%] gap-6 h-screen bg-[#F3F6F4] rounded-2xl shadow-xl p-0 backdrop:bg-black/60 p-7">
-            <section class="grid gap-4 items-center">
-                <div class=" flex bg-green-600 p-3 items-center justify-between text-white rounded-2xl">
-                    <h2 class="text-2xl font-bold">Flora Desk</h2>
-                    <button type="button" id="close-dialog-btn" onclick="closeDialog()"
-                        class="flex close items-center p-2 bg-white rounded-2xl gap-2 text-green-600 font-bold border border-black hover:bg-gray-200">
-                        Close <i class="bi bi-x-circle-fill"></i>
-                    </button>
+        <section class="p-4 bg-white border rounded-2xl">
+            <form id="filters-section" class="flex flex-col md:flex-row gap-4 md:gap-6 justify-between">
+                <div class="w-full md:w-1/3 flex gap-4 items-center p-3 border border-black rounded-xl">
+                    <i class="fa-solid fa-list"></i>
+                    <select id="categories" class="w-full bg-transparent outline-none">
+                        <option value="All" selected disabled>All</option>
+                    </select>
                 </div>
-                <form id="new-plant-infos" action="" class="flex flex-col gap-5 items-center">
-                    <div class="w-full grid gap-2">
-                        <label for="plant name" class="name">Plant Name</label>
-                        <input type="text" name="name" id="plantName" placeholder="Enter plant name"
+                <div class="w-full md:w-1/3 flex gap-4 items-center p-3 border border-black rounded-xl">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="searchByPlantName" type="text" name="searchByName" placeholder="Search ..."
+                        class="w-full outline-none">
+                </div>
+                <div class="w-full md:w-1/3 flex gap-4 items-center p-3 border border-black rounded-xl">
+                    <i class="fa-solid fa-arrow-down-short-wide"></i>
+                    <select name="sortValues" id="sortValuesDrpDown" class="w-full bg-transparent outline-none">
+                        <option value="Default" selected disabled>Sort by</option>
+                        <option value="Name (A - Z)">Name (A - Z)</option>
+                        <option value="Name (Z - A)">Name (Z - A)</option>
+                        <option value="Quantity">Quantity</option>
+                        <option value="price">Price</option>
+                    </select>
+                </div>
+                <button id="remove-filters-btns" type="button"
+                    class="w-full md:w-auto flex justify-center gap-2 items-center p-3 px-5 bg-green-700 rounded-3xl text-white font-bold">
+                    default <i class="fa-solid fa-filter-circle-xmark"></i>
+                </button>
+            </form>
+        </section>
+
+        <section id="products-section" class="p-4 bg-white border rounded-2xl">
+            <ul id="all-products" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            </ul>
+        </section>
+    </main>
+
+    <footer></footer>
+
+    <dialog id="add-plant-dialog"
+        class="w-[95%] md:w-[60%] gap-6 max-h-[90vh] overflow-y-auto bg-[#F3F6F4] rounded-2xl shadow-xl backdrop:bg-black/60 p-4 md:p-7">
+        <section class="grid gap-4 items-center">
+            <div class="flex bg-green-600 p-3 items-center justify-between text-white rounded-2xl">
+                <h2 class="text-xl md:text-2xl font-bold">Flora Desk</h2>
+                <button type="button" id="close-dialog-btn" onclick="closeDialog()"
+                    class="flex close items-center p-2 bg-white rounded-2xl gap-2 text-green-600 font-bold border border-black hover:bg-gray-200">
+                    Close <i class="bi bi-x-circle-fill"></i>
+                </button>
+            </div>
+            <form id="new-plant-infos" action="" class="flex flex-col gap-4 md:gap-5 items-center">
+                <div class="w-full grid gap-2">
+                    <label for="plantName" class="font-bold">Plant Name</label>
+                    <input type="text" name="name" id="plantName" placeholder="Enter plant name"
+                        class="text-input w-full p-2 rounded-2xl border border-black">
+                </div>
+
+                <div class="w-full flex flex-col sm:flex-row gap-4 items-center">
+                    <div class="w-full sm:w-[50%] grid gap-2">
+                        <label for="plantSeantificTime" class="font-bold">Seantific Name</label>
+                        <input type="text" name="scientificName" id="plantSeantificTime"
+                            placeholder="Seantific name"
                             class="text-input w-full p-2 rounded-2xl border border-black">
                     </div>
+                    <div class="w-full sm:w-[50%] grid gap-2">
+                        <label for="category" class="font-bold">Categories</label>
+                        <select id="category" name="category"
+                            class="text-input w-full p-2 rounded-2xl border border-black bg-white">
+                            <option value="default" selected disabled>Select plant category</option>
+                        </select>
+                    </div>
+                </div>
 
-                    <div class="w-full flex gap-4 items-center">
-                        <div class="w-[50%] grid gap-2">
-                            <label for="seantific Name" class="font-bold">Seantific Name</label>
-                            <input type="text" name="scientificName" id="plantSeantificTime"
-                                placeholder="Seantific name"
-                                class="text-input w-full p-2 rounded-2xl border border-black">
-                        </div>
-                        <div class="w-[50%] grid gap-2">
-                            <label for="categories" class="font-bold">Categories</label>
-                            <select id="category" name="category"
-                                class="text-input w-full p-2 rounded-2xl border border-black">
-                                <option value="default" selected disabled>Select plant category</option>
-                            </select>
-                        </div>
+                <div class="w-full flex flex-col sm:flex-row gap-4 items-center">
+                    <div class="w-full sm:w-[50%] grid gap-2">
+                        <label for="exposition-Input" class="font-bold">Exposition</label>
+                        <input type="text" id="exposition-Input" name="exposition" placeholder="Ex : Mi-ombre"
+                            class="text-input w-full p-2 rounded-2xl border border-black">
                     </div>
-                    <div class="w-full flex gap-4 items-center">
-                        <div class="w-[50%] grid gap-2">
-                            <label for="exposition" class="font-bold">Exposition</label>
-                            <input type="text" id="exposition-Input" name="exposition" placeholder="Ex : Mi-ombre"
-                                class="text-input w-full p-2 rounded-2xl border border-black">
-                        </div>
-                        <div class="w-[50%] grid gap-2">
-                            <label for="watering" class="font-bold">Watering</label>
-                            <input type="text" name="watering" id="wateringInput" placeholder="Ex : Fréquent"
-                                class="text-input w-full p-2 rounded-2xl border border-black">
-                        </div>
+                    <div class="w-full sm:w-[50%] grid gap-2">
+                        <label for="wateringInput" class="font-bold">Watering</label>
+                        <input type="text" name="watering" id="wateringInput" placeholder="Ex : Fréquent"
+                            class="text-input w-full p-2 rounded-2xl border border-black">
                     </div>
-                    <div class="w-full flex gap-4 items-center">
-                        <div class="w-[50%] grid gap-2">
-                            <label for="price" class="font-bold">Price</label>
-                            <input type="number" id="plantPrice" name="price" placeholder="138 DH"
-                                class="number-input w-full p-2 rounded-2xl border border-black">
-                        </div>
-                        <div class="w-[50%] grid gap-2">
-                            <label for="quantity" class="font-bold">Quantity</label>
-                            <input type="number" name="quantity" id="plantQuantity" placeholder="80 unit"
-                                class="number-input w-full p-2 rounded-2xl border border-black">
-                        </div>
-                    </div>
-                    <div class="grid gap-2 w-full">
-                        <label for="plant image URL" class="font-bold">Image URL</label>
-                        <div class="flex gap-2 items-center w-full p-2 rounded-2xl border border-black bg-white">
-                            <i class="bi bi-link-45deg"></i>
-                            <input id="plantImage" type="url" name="image" class="url-input w-full h-full"
-                                placeholder="your image URL">
+                </div>
 
-                        </div>
+                <div class="w-full flex flex-col sm:flex-row gap-4 items-center">
+                    <div class="w-full sm:w-[50%] grid gap-2">
+                        <label for="plantPrice" class="font-bold">Price</label>
+                        <input type="number" id="plantPrice" name="price" placeholder="138 DH"
+                            class="number-input w-full p-2 rounded-2xl border border-black">
                     </div>
-                    <btton type="button" id="formSubmetBtn"
-                        class="p-3 bg-green-700 rounded-2xl w-[50%]  text-white font-bold">
-                        Submet</button>
-                </form>
-            </section>
-        </dialog>
-        <script>
-            const closeDialogBtn = document.getElementById('close-dialog-btn');
-            const addPlantDialog = document.getElementById('add-plant-dialog');
-            const newPlantInfos = document.getElementById('new-plant-infos')
-            function openDialog() {
-                addPlantDialog.showModal();
-                newPlantInfos.reset()
-            }
-            function closeDialog() {
-                addPlantDialog.close();
-            }
-        </script>
-        <footer></footer>
-        <script src="/src/api.js"></script>
-        <script src="/src/localstorage.js"></script>
-        <script src="/src/main.js"></script>
-        <script src="/src/ui.js"></script>
-        <script src="/src/app.js"></script>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
-            crossorigin="anonymous" referrerpolicy="no-referrer" />
+                    <div class="w-full sm:w-[50%] grid gap-2">
+                        <label for="plantQuantity" class="font-bold">Quantity</label>
+                        <input type="number" name="quantity" id="plantQuantity" placeholder="80 unit"
+                            class="number-input w-full p-2 rounded-2xl border border-black">
+                    </div>
+                </div>
+
+                <div class="grid gap-2 w-full">
+                    <label for="plantImage" class="font-bold">Image URL</label>
+                    <div class="flex gap-2 items-center w-full p-2 rounded-2xl border border-black bg-white">
+                        <i class="bi bi-link-45deg"></i>
+                        <input id="plantImage" type="url" name="image" class="url-input w-full h-full outline-none"
+                            placeholder="your image URL">
+                    </div>
+                </div>
+
+                <button type="button" id="formSubmetBtn"
+                    class="p-3 bg-green-700 rounded-2xl w-full sm:w-[50%] text-white font-bold">
+                    Submet
+                </button>
+            </form>
+        </section>
+    </dialog>
+
+    <script>
+        const closeDialogBtn = document.getElementById('close-dialog-btn');
+        const addPlantDialog = document.getElementById('add-plant-dialog');
+        const newPlantInfos = document.getElementById('new-plant-infos')
+        function openDialog() {
+            addPlantDialog.showModal();
+            newPlantInfos.reset()
+        }
+        function closeDialog() {
+            addPlantDialog.close();
+        }
+    </script>
+    <script src="/src/api.js"></script>
+    <script src="/src/localstorage.js"></script>
+    <script src="/src/main.js"></script>
+    <script src="/src/ui.js"></script>
+    <script src="/src/app.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 </body>
 
 </html>
