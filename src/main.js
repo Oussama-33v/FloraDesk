@@ -278,5 +278,23 @@ function addaNewPlantToInventory(inputs) {
     saveDataToLS(items);
     creatCartForPlants(items);
     KPIsHandller(items);
-}
+}   
 
+function detectLowStock(stock) {
+    if (stock == 0) {
+        return {
+            text: 'Sold out',
+            classes: 'bg-red-100 text-red-700 border-red-300'
+        }
+    }
+    if (20 >= stock && stock >= 1) {
+        return {
+            text: stock + ' Low stock',
+            classes: 'bg-amber-100 text-amber-800 border-amber-300'
+        }
+    }
+    return {
+        text: stock + ' Unit in stock',
+        classes: 'bg-green-100 text-green-700 border-green-300'
+    };
+}
