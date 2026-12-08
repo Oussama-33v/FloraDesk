@@ -279,3 +279,4 @@ function addaNewPlantToInventory(inputs) {
     creatCartForPlants(items);
     KPIsHandller(items);
 }
+
