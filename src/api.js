@@ -1,5 +1,8 @@
 let URL = '/data/plants.json'
 
+const WEATER_API = "https://geocoding-api.open-meteo.com/v1/search";
+const FORECAST_API = "https://api.open-meteo.com/v1/forecast";
+const WEATHER_PARAMS = "temperature_2m,wind_speed_10m,precipitation";
 
 async function fetchApi(url) {
     try {
@@ -10,7 +13,7 @@ async function fetchApi(url) {
             throw new Error(problem.message);
         }
         const data = await respons.json()
-        return data.plants
+        return data
     }
     catch (err) {
         Swal.fire({
@@ -22,4 +25,3 @@ async function fetchApi(url) {
         return
     }
 }
-fetchApi(URL)
