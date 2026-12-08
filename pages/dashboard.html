@@ -184,12 +184,14 @@
                     <div class="w-full flex gap-4 items-center">
                         <div class="w-[50%] grid gap-2">
                             <label for="seantific Name" class="font-bold">Seantific Name</label>
-                            <input type="text" name="scientificName" id="plantSeantificTime" placeholder="Seantific name"
+                            <input type="text" name="scientificName" id="plantSeantificTime"
+                                placeholder="Seantific name"
                                 class="text-input w-full p-2 rounded-2xl border border-black">
                         </div>
                         <div class="w-[50%] grid gap-2">
                             <label for="categories" class="font-bold">Categories</label>
-                            <select id="category" name="category" class="text-input w-full p-2 rounded-2xl border border-black">
+                            <select id="category" name="category"
+                                class="text-input w-full p-2 rounded-2xl border border-black">
                                 <option value="default" selected disabled>Select plant category</option>
                             </select>
                         </div>
@@ -222,11 +224,13 @@
                         <label for="plant image URL" class="font-bold">Image URL</label>
                         <div class="flex gap-2 items-center w-full p-2 rounded-2xl border border-black bg-white">
                             <i class="bi bi-link-45deg"></i>
-                            <input id="plantImage" type="url" name="image" class="url-input w-full h-full" placeholder="your image URL">
+                            <input id="plantImage" type="url" name="image" class="url-input w-full h-full"
+                                placeholder="your image URL">
 
                         </div>
                     </div>
-                    <btton type="button" id="formSubmetBtn" class="p-3 bg-green-700 rounded-2xl w-[50%]  text-white font-bold">
+                    <btton type="button" id="formSubmetBtn"
+                        class="p-3 bg-green-700 rounded-2xl w-[50%]  text-white font-bold">
                         Submet</button>
                 </form>
             </section>
@@ -237,9 +241,7 @@
             const newPlantInfos = document.getElementById('new-plant-infos')
             function openDialog() {
                 addPlantDialog.showModal();
-                 newPlantInfos.reset()
-
-
+                newPlantInfos.reset()
             }
             function closeDialog() {
                 addPlantDialog.close();
