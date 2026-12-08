@@ -18,8 +18,7 @@ const plantPrice = document.getElementById('plantPrice');
 const plantQuantity = document.getElementById('plantQuantity');
 const plantImage = document.getElementById('plantImage');
 
-
-
+const plantForm = addPlantDialog.querySelector('form');
 
 let items = readDataFromLS();
 const categories = [];
@@ -105,6 +104,7 @@ function advancedSearchHandler() {
     }
     saveDataToLS(filteredItems)
     creatCartForPlants(filteredItems);
+    KPIsHandller(filteredItems)
 }
 
 function sortPlantsByNameAsc(plants) {
@@ -126,22 +126,24 @@ function sortPlantsByPrice(plants) {
 function resetFilters() {
     removeFiltersBtns.addEventListener('click', () => {
         filtersCountainer.reset()
+        creatCartForPlants(items)
+        KPIsHandller(items)
     });
 }
 
 
 
-document.getElementById('remove-filters-btns').addEventListener('click', (e) => {
-    e.preventDefault();
-    categoriesCountainer.value = 'Default';
-    searchByinput.value = '';
-    sortValuesDrpDown.value = 'Default';
-    creatCartForPlants(items);
-});
+// document.getElementById('remove-filters-btns').addEventListener('click', (e) => {
+//     e.preventDefault();
+//     categoriesCountainer.value = 'Default';
+//     searchByinput.value = '';
+//     sortValuesDrpDown.value = 'Default';
+//     creatCartForPlants(items);
+
+// });
 
 
 let editButton = null;
-const plantForm = addPlantDialog.querySelector('form');
 
 plantsContainer.addEventListener('click', (event) => {
     let deleteBtn = event.target.classList.contains('delete-plant');
@@ -190,14 +192,61 @@ plantsContainer.addEventListener('click', (event) => {
         wateringInput.value = plant.watering;
         plantPrice.value = plant.price;
         plantQuantity.value = plant.quantity;
+        plantImage.value = plant.image
+
 
         AddPlantBtn.textContent = 'Edit';
         addPlantDialog.showModal();
     }
 });
 
+
+const plantRegexRules = {
+    name: /^[a-zA-ZÀ-ÿ\s'-]{2,40}$/,
+    scientificName: /^[a-zA-ZÀ-ÿ\s'.-]{2,50}$/,
+    exposition: /^[a-zA-ZÀ-ÿ\s,-]{2,30}$/,
+    watering: /^[a-zA-ZÀ-ÿ\s,-]{2,30}$/,
+    price: /^(?:[1-9]\d*(?:\.\d{1,2})?|0?\.\d{1,2})$/, // Positive number > 0
+    quantity: /^\d+$/, // Whole number 0 or greater
+    image: /^(https?:\/\/).+/i // Starts with http:// or https://
+};
+
+function validatePlantForm(inputs) {
+    for (let input of inputs) {
+        const value = input.value.trim();
+        const rule = plantRegexRules[input.name];
+
+        if (rule && !rule.test(value)) {
+            Swal.fire({
+                target: document.getElementById('add-plant-dialog'),
+                icon: 'error',
+                title: 'Invalid Input',
+                text: `Please enter a valid ${input.name}.`
+            });
+            input.focus();
+            return false;
+        }
+    }
+
+    if (plantCategory.value === 'default' || !plantCategory.value) {
+        Swal.fire({
+            target: document.getElementById('add-plant-dialog'),
+            icon: 'error',
+            title: 'Missing Category',
+            text: 'Please select a plant category.'
+        });
+        return false;
+    }
+    return true;
+}
+
+
 AddPlantBtn.addEventListener('click', (event) => {
     event.preventDefault();
+    let inputs = plantForm.querySelectorAll('input');
+    if (!validatePlantForm(inputs)) {
+        return;
+    }
 
     if (editButton !== null) {
         let items = readDataFromLS();
@@ -210,8 +259,6 @@ AddPlantBtn.addEventListener('click', (event) => {
         resetFormState();
         addPlantDialog.close();
     } else {
-        let inputs = plantForm.querySelectorAll('input');
-
         Swal.fire({
             target: document.getElementById('add-plant-dialog'),
             title: 'Save changes?',
@@ -250,6 +297,7 @@ function editPlapntInfos(plants, plantId) {
             plant.watering = wateringInput.value;
             plant.quantity = Number(plantQuantity.value);
             plant.price = Number(plantPrice.value);
+            plant.image = plantImage.value
         }
     });
 }
@@ -278,7 +326,7 @@ function addaNewPlantToInventory(inputs) {
     saveDataToLS(items);
     creatCartForPlants(items);
     KPIsHandller(items);
-}   
+}
 
 function detectLowStock(stock) {
     if (stock == 0) {
